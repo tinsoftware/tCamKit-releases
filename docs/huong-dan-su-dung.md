@@ -57,6 +57,24 @@ app đã có thì thêm nút **Di chuyển…** – chép đủ tệp rồi mớ
 
 Màn hình chia 2 phần như phần mềm CCTV: **cây thiết bị** bên trái, **lưới kênh** ở giữa.
 
+**Cảnh báo từ camera (từ 0.7):** tCamKit nghe cảnh báo do **chính camera / đầu ghi phát hiện** – chuyển động, vượt hàng rào ảo, xâm nhập vùng,
+phát hiện người / xe (camera có AI), che / phá camera, mất tín hiệu, ngõ vào báo động – qua API chính thức: Hikvision / Ezviz (ISAPI),
+Dahua / KBVision / Imou (CGI), camera ONVIF khác (PullPoint). Không tốn CPU máy tính vì thiết bị đã tự phân tích; **bật và vẽ vùng phát hiện
+trên thiết bị** (trang quản trị / app của hãng) – tCamKit chỉ nghe, không đổi cấu hình. Có cảnh báo: ô kênh **nháy viền cam** kèm nhãn loại,
+nút **Sự kiện** (chuông) chuyển màu cam, dòng trạng thái ghi sự kiện mới nhất. Bấm **Sự kiện** để xem danh sách (lọc theo loại, tình trạng
+nghe từng thiết bị – sai mật khẩu / không hỗ trợ), bấm đúp để xem kênh. Cảnh báo được ghi nhật ký (`camera-events.jsonl` trong thư mục dữ liệu)
+và hiện thành **vạch đỏ** trên thanh thời gian tRec. Tắt ở Cài đặt › Chung › Xem trực tiếp.
+
+**Sức khoẻ thiết bị & báo cáo bàn giao (từ 0.7):** nút **Sức khoẻ** (hoặc chuột phải thiết bị › *Kiểm tra sức khoẻ…*) đọc qua API của hãng
+(Hikvision ISAPI, Dahua CGI) hoặc ONVIF: **ổ cứng** của đầu ghi (dung lượng, còn trống, lỗi / chưa định dạng), **giờ thiết bị** lệch bao nhiêu
+so với máy tính, **kênh đầu ghi mất kết nối**, model, số sê-ri, firmware và ngày phát hành – kết luận *Tốt / Cần chú ý / Nguy hiểm*. Chỉ đọc:
+không đổi cấu hình, không đặt lại giờ, không nâng cấp firmware. **Báo cáo bàn giao…** tạo trang HTML (in / lưu PDF từ trình duyệt) cho chủ nhà
+/ khách hàng: địa điểm, từng thiết bị, ảnh chụp từng kênh, ổ cứng và số ngày lưu ước tính, kết luận – **không có tài khoản / mật khẩu**.
+
+**Sơ đồ mặt bằng (từ 0.7):** nút **Sơ đồ** – mỗi địa điểm một ảnh bản vẽ (ảnh chụp bản vẽ, ảnh màn hình bản đồ, sơ đồ vẽ tay…). Bật
+**Đặt camera**, chọn kênh rồi bấm vào ảnh để đặt; kéo để dời, chuột phải để bỏ. Khi xem: bấm điểm camera để xem kênh đó trên lưới; điểm
+**nháy cam** khi kênh đang có cảnh báo từ camera. Ảnh và vị trí chỉ lưu trên máy (`maps/`, `maps.json` trong thư mục dữ liệu).
+
 **Nhẹ máy khi xem nhiều camera:** lưới nhiều ô tự dùng **luồng phụ** và giảm số hình / giây theo số ô (4 ô: 5 hình / giây · 9 ô: 4 ·
 16 ô: 3 · 25 – 36 ô: 2); phóng to một ô dùng **luồng chính**. Chỉ trang lưới đang xem mới mở luồng; thu nhỏ cửa sổ hoặc chuyển sang chế độ
 khác thì tạm ngắt luồng xem (camera đang ghi vẫn ghi). Máy có card đồ hoạ thì giải mã bằng GPU; GPU lỗi thì kênh đó tự chuyển sang CPU.
@@ -143,6 +161,12 @@ tScan **chỉ đọc**: không thử mật khẩu, không đổi cấu hình thi
 - Trong cửa sổ phát: **Space** tạm dừng · **S** xem **từng khung hình** · **← / →** tua 10 giây · **↑ / ↓** tua 1 phút · **Esc** đóng.
 - **Xuất đoạn:** giữ **Shift** rồi kéo trên hàng của camera để chọn khoảng → **Xuất đoạn đã chọn** → tệp `clip_<ngày>_<giờ đầu>_<giờ cuối>.mp4`
   trong thư mục camera (ghép nhiều đoạn, chép nguyên hình không nén lại – rất nhanh; điểm đầu lùi về khung hình khoá gần nhất).
+- **Vạch đỏ** ở mép trên hàng = cảnh báo do camera phát hiện (từ 0.7) – bấm vào đó để xem lại đúng lúc có chuyển động / người / xe.
+- **Xem đồng bộ nhiều kênh (từ 0.7):** **Ctrl + bấm tên** 2–9 camera bên trái (vạch xanh đánh dấu), bấm thời điểm, bấm **Xem đồng bộ** →
+  một cửa sổ lưới ghép 2×1 / 2×2 / 3×3 phát các camera **cùng một giờ** – lần theo một người đi qua nhiều camera. Camera không có đoạn ghi
+  lúc đó là ô đen. **Xuất đoạn ghép:** chọn thêm khoảng (Shift + kéo) → video `ghep_<ngày>_<giờ>.mp4` trong thư mục ghi (mã hoá lại H.264).
+- **Dung lượng (tFolderAudit):** mở thư mục ghi bằng tFolderAudit (tKit) – cây dung lượng theo camera / ngày, file lớn nhất, tăng trưởng;
+  chưa có tFolderAudit thì tự cài từ bản phát hành chính thức.
 
 - Danh sách **video đã ghi** và **ảnh đã chụp** của mọi camera, mới nhất trước (thư mục `Video\tCamKit\<tên camera>\`).
 - **Xem** (Enter / bấm đúp) mở video bằng ffplay; ảnh mở bằng trình xem ảnh của máy.
@@ -193,8 +217,13 @@ tScan **chỉ đọc**: không thử mật khẩu, không đổi cấu hình thi
 | `--clip <camera \| thư mục> --from "2026-01-31 08:30" --to "2026-01-31 08:45" <đoạn.mp4> [--dir <thư mục ghi>]` | xuất đoạn từ các tệp đã ghi |
 | `--storage [--res 1080p] [--codec h265] [--fps 15] [--cams 8] [--days 30] [--hdd 4]` | tính dung lượng ổ ghi |
 | `--capabilities` · `--find-app <khoá>` · `--detect <file…>` · `--version` | tKit Link, chẩn đoán |
-| `--mcp` · `--mcp-config` · `--mcp-clients` · `--mcp-install <tên\|all>` · `--mcp-uninstall <tên\|all>` | máy chủ MCP cho trợ lý AI (chỉ đọc: `list_devices`, `device_status`, `recordings`, `gateway_events`, `snapshot`, `find_cameras`, `storage_estimate`, `rtsp_url`, `brands`) – tự thêm vào cấu hình trợ lý AI, sao lưu tệp cũ |
+| `--mcp` · `--mcp-config` · `--mcp-clients` · `--mcp-install <tên\|all>` · `--mcp-uninstall <tên\|all>` | máy chủ MCP cho trợ lý AI (chỉ đọc: `list_devices`, `device_status`, `recordings`, `gateway_events`, `camera_events`, `device_health`, `snapshot`, `find_cameras`, `storage_estimate`, `rtsp_url`, `brands`) – tự thêm vào cấu hình trợ lý AI, sao lưu tệp cũ |
 | `--explorer-menu on\|off` | Windows: bật / tắt menu chuột phải Explorer (triển khai hàng loạt) |
+| `--events <tên camera\|all> [--seconds 60] [--json] [--log]` · `--events-log [--limit 50] [--json]` | nghe cảnh báo do camera phát hiện (ISAPI / Dahua CGI / ONVIF) · xem nhật ký cảnh báo |
+| `--mosaic <camera 1> <camera 2> … <ra.mp4> --from "…" --to "…" [--dir <thư mục ghi>]` | xuất đoạn ghép lưới 2–9 camera cùng giờ |
+| `--health <tên camera\|all> [--json]` | sức khoẻ thiết bị (ổ cứng, giờ, kênh, firmware) – mã thoát 3 = có vấn đề |
+| `--handover <báo cáo.html> [--site <địa điểm>] [--title "…"] [--note "…"] [--no-snapshots]` | báo cáo bàn giao lắp đặt (không tài khoản / mật khẩu) |
+| `--add … --onvif-url http://<IP>:<cổng>/onvif/device_service` | địa chỉ ONVIF – cổng web khác 80 thì cảnh báo / dò kênh dùng cổng này |
 
 Mã thoát: 0 được · 1 lỗi / không có · 2 sai tham số.
 
@@ -208,7 +237,11 @@ tRec (thanh thời gian) đọc được bản ghi của Gateway.
 1. Thêm camera (app tLive, hoặc `--add`), rồi chọn kênh cần ghi:
    `tCamKit-cli --gateway channel "Cổng trước" --record always --motion on` ·
    `--record schedule --hours "1-5 08:00-18:00; 6 08:00-12:00"` (1 = thứ Hai … 7 = Chủ nhật) · `--record motion` (chỉ ghi khi có chuyển động, ghi tiếp 60 giây) ·
-   `--sensitivity 0.02` (nhỏ = nhạy hơn) · `--remove`.
+   `--sensitivity 0.02` (nhỏ = nhạy hơn) · **`--source camera`** – dùng **cảnh báo của chính camera** (chuyển động, vượt hàng rào, người / xe…)
+   thay vì Gateway tự phân tích hình: nhẹ máy hơn hẳn (Raspberry Pi gánh được nhiều kênh), không báo nhầm vì lá cây / đổi sáng nếu camera
+   có lọc người / xe · `--source scene` quay lại tự phân tích · `--remove`.
+   Gateway tự **kiểm tra sức khoẻ** các thiết bị 2 phút sau khi chạy rồi mỗi 6 giờ – có vấn đề mới (ổ cứng lỗi, giờ lệch, kênh mất kết nối)
+   thì ghi nhật ký và báo Telegram.
 2. Giữ bao lâu: `tCamKit-cli --gateway set --keep-days 30 --max-use 90` (quá 30 ngày, hoặc ổ dùng quá 90% thì xoá đoạn cũ nhất trước).
 3. Web cho điện thoại: `tCamKit-cli --gateway web-pass` (mật khẩu ≥ 8 ký tự, chỉ lưu bản băm) → mở `http://<IP máy Gateway>:8787`.
    Xem từ xa: cài **Tailscale** (hoặc WireGuard) trên máy Gateway và điện thoại – **không mở cổng ra Internet**.
